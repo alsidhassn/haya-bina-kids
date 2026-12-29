@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هيا بنا للطفل | أنشطة الأسرة</title>
+<meta name="theme-color" content="#103e3c">
+<meta name="description" content="هيا بنا: أنشطة عائلية وخطط يومية ومهام للأطفال، من أول فكرة إلى لحظة الإنجاز.">
+<link rel="stylesheet" href="/design.css">
+<main>
+<nav class="topbar" aria-label="هوية المنصة"><a class="identity" href="/" aria-label="هيا بنا، الصفحة الرئيسية"><img class="brand-logo" src="/brand-logo-approved.png" alt="هيا بنا" width="106" height="106"></a><div class="topbar-meta"><span class="family-label">للطفل والعائلة</span><span class="innexa" lang="en">INNEXA</span></div></nav>
+<header class="hero"><div class="hero-copy"><span class="eyebrow hero-eyebrow"><span></span> نكتشف، نشارك، ونكبر معًا</span><h1>أيامٌ أجمل،<br><span>نصنعها معًا.</span></h1><p>كل نشاط فرصة لقربٍ أكثر وتعلّمٍ أجمل.<br>اختاروا وجهتكم، وزّعوا المهام، واحتفلوا بإنجاز عائلتكم.</p><a class="hero-cta" href="#home">لنبدأ يومنا <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4v4M4 7h4m9 10v3m-2-2h4M9 15l6-6m-7 7 2 2L19 9l-2-2-9 9Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="hero-values"><span>نختار معًا</span><span>ننجز معًا</span><span>نتعلّم معًا</span></div></div><div class="hero-art"><img src="/family-hero.png" alt="عائلة تتشارك نزهة وأنشطة عطاء في حديقة" width="720" height="480" fetchpriority="high"><div class="art-caption"><span class="caption-symbol" aria-hidden="true">✦</span><div><strong>لحظات صغيرة، أثرٌ يكبر.</strong><span>وقتكم معًا هو البداية</span></div></div></div></header>
+<section id="home" class="home-panel"><div class="section-intro"><div><span class="eyebrow">مساحة عائلتكم</span><h2>اختر اسمك وابدأ</h2></div><p>للأب والأم تنظيم اليوم، وللأبناء متعة المشاركة.</p></div><div id="members" class="members"></div><p id="startupStatus" role="status">جارٍ تحميل خيارات العائلة…</p><noscript><p>فعّل JavaScript أو افتح المنصة في Chrome لتشغيل الأزرار.</p></noscript></section>
+<nav class="subnav" id="profileNav" hidden><button type="button" class="secondary" id="switch">تغيير الشخص</button><button type="button" id="profiles">الأسماء والصور</button><button type="button" id="openScene">شوف نفسك في الوجهة</button></nav>
+<section id="aiPanel" class="card workspace-panel" hidden>
+<span class="eyebrow">من الفكرة إلى التجربة</span>
+<h2 id="aiTitle">نرتّب يومنا</h2><p id="aiGreeting"></p>
+<form id="aiForm" hidden>
+<div id="parentSetup"><div class="grid"><label class="field">اختر مدينتكم <input id="aiCity" required maxlength="60" placeholder="مثال: جدة"></label><label class="field">حدد عمر الطفل <input id="aiAge" type="number" min="4" max="17" value="9" required></label></div><label class="field">ميزانية اليوم كاملة بالريال <input id="aiBudget" type="number" min="0" max="1000" step="0.01" value="50" required></label></div>
+<fieldset id="activitySelection"><legend>اختر أنشطة يومكم</legend><div class="grid" id="choices"></div></fieldset>
+<div id="allocationPreview" class="budget-allocation" aria-live="polite"></div>
+<div id="parentActions"><fieldset class="consent-panel"><legend>موافقة الأب أو الأم</legend><label><input id="aiConsent" type="checkbox" required> أوافق على استخدام بيانات هذه الخطة لاقتراح أنشطة لعائلتنا.</label><details><summary>ما البيانات المستخدمة؟</summary><p>تُرسل المدينة والعمر والميزانية والأنشطة المختارة إلى OpenAI لإعداد الاقتراح، دون أسماء العائلة أو صورهم. اكتب المدينة فقط دون عنوان المنزل.</p></details></fieldset>
+<button id="generateAI" disabled>جهّز خطة عائلتنا</button><button id="manualPlan" class="secondary" type="button">أكمل تحديد الوجهات دون اقتراح</button></div>
+<button id="sendSuggestion" hidden>أرسل اقتراحي للعائلة</button>
+</form>
+<p id="aiStatus" role="status" aria-live="polite"></p>
+<details id="taskDetails" hidden open><summary>مهام الأنشطة قبل التنفيذ وأثناءه وبعده</summary><div id="aiResult"></div></details><button id="useAI" type="button" hidden>حدد الوجهات وأكمل الخطة</button>
+<details id="ownerTools" hidden><summary>إعدادات المنصة</summary><a id="ownerSetup" href="/setup-ai" target="_top">إعداد الاتصال</a></details></section>
+
+<dialog id="gate"><form id="pinForm"><h2 id="gateTitle"></h2><label class="field">رمز الوالدين <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" required></label><p id="pinStatus" role="alert"></p><button>دخول</button><button type="button" id="closeGate" class="secondary">إلغاء</button></form></dialog>
+<section id="profilePanel" hidden><h2>أفراد العائلة</h2><p>عدّل اسم كل فرد وأضف صورته، ثم اضغط «حفظ».</p><div id="profileEditors"></div><button type="button" id="closeProfiles">رجوع للأنشطة</button></section>
+<section id="scene" hidden><h2>شوف نفسك في الوجهة</h2>
+<form id="earthDestination" hidden>
+<label class="field">اسم المكان والمدينة أو رابط خرائط Google <input id="earthName" type="text" required maxlength="300" placeholder="مثال: واجهة جدة البحرية، جدة"></label>
+<button type="submit">اعتمد الوجهة</button>
+<p id="earthStatus" role="status"></p>
+</form>
+<label class="field">الوجهة <select id="sceneStop"></select></label>
+<a id="sceneMap" class="action" target="_blank" rel="noopener noreferrer" hidden>شاهد الوجهة في خرائط Google</a>
+<label id="sceneBackgroundLabel" class="field">صورة المكان من جهازك <input id="sceneBackground" type="file" accept="image/*"></label>
+<p>اختر الصور التي تريد استخدامها.</p><div id="scenePeople" class="gallery"></div>
+<label class="field">إضافة صورة منفردة (اختياري) <input id="extraPhoto" type="file" accept="image/*"></label>
+<button type="button" id="prepareScene">اعرض صورة العائلة مع الوجهة</button><button type="button" class="secondary" id="closeScene">رجوع</button>
+<p id="sceneStatus" role="status"></p><div id="scenePackage" hidden>
+<img id="scenePreview" alt="صورة الوجهة وعليها صور العائلة">
+<a id="sceneDownload" class="action" download="Haya-Bina-family-trip.jpg">نزّل صورة الرحلة</a>
+</div></section>
+<section id="childPlan" class="card" hidden><h2>خطة اليوم</h2><div id="childSchedule"></div></section>
+<form id="flow" class="workspace-panel">
+<ol id="journey" class="journey" aria-label="مراحل خطة العائلة"><li>الأنشطة</li><li>الخطة</li><li>المراجعة</li><li>المتابعة</li><li>الإنجاز</li></ol>
+<section id="choose" hidden></section>
+<section id="plan" hidden><h2>خطة اليوم</h2><label class="field">وقت البداية <input id="start" type="time" value="16:00" required></label><input id="budget" type="hidden"><div id="budgetSummary" class="budget-allocation"></div>
+<div id="destinations"></div>
+<details><summary>تقدير الطريق بالإحداثيات (اختياري)</summary><label class="field">إحداثيات الانطلاق <input id="origin" dir="ltr" placeholder="21.5433, 39.1728"></label><button type="button" id="estimate">قدّر أوقات الطريق</button></details>
+<button type="button" class="secondary" id="route">افتح المسار في خرائط Google</button>
+<p><small>اكتب اسم المكان والمدينة، وافتح الخرائط لمعرفة مدة الطريق، ثم أدخلها هنا.</small></p>
+<p id="estimateStatus" role="status"></p></section>
+<section id="review" hidden><h2>راجع خطة عائلتكم</h2><div id="schedule"></div><p id="practice"></p><label><input id="approve" type="checkbox" required> راجعت المسار والميزانية، وأوافق على بدء الخطة</label></section>
+<section id="track" hidden><h2>سجّل ما أنجزتموه اليوم</h2><label class="field">وقت نهاية الأنشطة الفعلي <input id="actual" type="time" required></label><label class="field">المصروف الفعلي باستثناء الصدقة <input id="spent" type="number" min="0" max="1000000" step=".01" required></label><label class="field">الصدقة الفعلية بالريال <input id="given" type="number" min="0" max="1000000" value="0" step=".01" required></label></section>
+<section id="result" hidden><h2>إنجاز عائلتنا اليوم</h2><div id="summary"></div></section>
+<p id="error" role="alert"></p>
+<button type="button" class="secondary" id="back" hidden>رجوع</button><button id="next">إعداد الخطة</button>
+</form>
+<footer class="site-footer"><strong>هيا بنا</strong><span>معًا، نصنع من يومنا حكاية.</span><span class="innexa" lang="en">INNEXA</span></footer>
+</main>
+<script src="/budget.js" defer></script>
+<script src="/haya-app-v5.js" defer></script>
+<script src="/ai.js" defer></script>
+</html>

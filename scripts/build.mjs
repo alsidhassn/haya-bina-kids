@@ -1,0 +1,15 @@
+import {readFile,writeFile,mkdir,cp,rm} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const files=['index.html','haya-app-v5.js','ai.js','setup.html','setup.js','design.css','budget.js'];
+const assets=Object.fromEntries(await Promise.all(files.map(async name=>['/'+name,await readFile(new URL('public/'+name,root),'utf8')])));
+const binaryFiles=['brand-logo-approved.png','family-hero.png','fonts/Arabic-Regular.ttf','fonts/Arabic-Bold.ttf'];
+const binary=Object.fromEntries(await Promise.all(binaryFiles.map(async name=>['/'+name,(await readFile(new URL('public/'+name,root))).toString('base64')])));
+const budgetCode=await readFile(new URL('public/budget.js',root),'utf8');
+const worker=await readFile(new URL('worker/index.js',root),'utf8');
+await rm(new URL('dist',root),{recursive:true,force:true});
+await mkdir(new URL('dist/server',root),{recursive:true});
+await mkdir(new URL('dist/.openai',root),{recursive:true});
+await writeFile(new URL('dist/server/index.js',root),'const ASSETS='+JSON.stringify(assets)+';\nconst BINARY_ASSETS='+JSON.stringify(binary)+';\n'+budgetCode+'\n'+worker);
+await cp(new URL('.openai/hosting.json',root),new URL('dist/.openai/hosting.json',root));
+await cp(new URL('drizzle',root),new URL('dist/drizzle',root),{recursive:true});
+console.log('Built Worker with preserved family experience and AI setup.');
